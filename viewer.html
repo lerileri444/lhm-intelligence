@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LHM — Visualizador 3D</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; overflow: hidden; background: #0d1117; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      #app { position: fixed; inset: 0; }
+      .hud {
+        position: fixed; top: 18px; left: 18px; z-index: 2;
+        padding: 12px 16px; border-radius: 12px;
+        background: rgba(13, 17, 23, .72); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, .12);
+        color: #e6edf3; pointer-events: none;
+      }
+      .hud h1 { margin: 0; font-size: 15px; letter-spacing: .04em; }
+      .hud p { margin: 4px 0 0; font-size: 12px; color: #8b949e; }
+      .hint {
+        position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+        z-index: 2; padding: 8px 14px; border-radius: 999px;
+        background: rgba(13, 17, 23, .72); border: 1px solid rgba(255, 255, 255, .1);
+        color: #8b949e; font-size: 12px; white-space: nowrap;
+      }
+      #status {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        color: #8b949e; font-size: 14px; z-index: 1; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="hud">
+      <h1>LIEBHERR LHM · MODELO 3D</h1>
+      <p>Guindaste portuário com braço em treliça e garra bivalva</p>
+    </div>
+    <div class="hint">Arraste para orbitar · scroll para zoom · botão direito para mover</div>
+    <div id="status">Carregando modelo…</div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module" src="/viewer.js"></script>
+  </body>
+</html>

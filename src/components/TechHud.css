@@ -1,0 +1,45 @@
+.tech-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; font-family: 'DM Mono', monospace; }
+.hud-radar { position: absolute; left: 50%; top: 52%; width: 210px; height: 210px; transform: translate(-50%, -50%); opacity: .5; }
+.hud-radar i { position: absolute; inset: 0; border: 1px solid #4e8f9455; border-radius: 50%; }
+.hud-radar i:nth-child(2) { inset: 22px; border-style: dashed; border-color: #5fa9ae44; }
+.hud-radar i:nth-child(3) { inset: 58px; border-color: #69c6cc55; }
+.hud-radar b { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg, #68d5df25 28deg, transparent 62deg); animation: hud-sweep 7s linear infinite; }
+.tech-hud--tracking .hud-radar { opacity: .85; }
+.tech-hud--tracking .hud-radar b { animation-duration: 2.4s; background: conic-gradient(from 0deg, transparent 0deg, #68d5df55 32deg, transparent 70deg); }
+@keyframes hud-sweep { to { transform: rotate(360deg); } }
+.hud-crosshair { position: absolute; background: linear-gradient(90deg, transparent, #5aa7ac33 20%, #5aa7ac33 80%, transparent); }
+.hud-crosshair--horizontal { left: 6%; right: 6%; top: 52%; height: 1px; }
+.hud-crosshair--vertical { top: 8%; bottom: 8%; left: 50%; width: 1px; background: linear-gradient(#5aa7ac22, #5aa7ac33 30%, #5aa7ac33 70%, #5aa7ac22); }
+.hud-readout { position: absolute; left: 10px; display: flex; flex-direction: column; gap: 2px; color: #7fb9bc; font-size: 7px; letter-spacing: .35px; }
+.hud-readout--top { top: 10px; }
+.hud-readout--top strong { color: #d6e8e6; font: 600 16px/1 'Barlow Condensed', sans-serif; letter-spacing: .5px; }
+.hud-readout--top small { color: #b98a52; font-size: 6px; }
+.hud-readout--bottom { bottom: 9px; flex-direction: row; gap: 12px; color: #64878a; font-size: 6px; }
+.hud-target { position: absolute; inset: 0; }
+.hud-target-marker { position: absolute; left: 62%; top: 38%; width: 34px; height: 34px; transform: translate(-50%, -50%); animation: hud-pulse 1.8s ease-in-out infinite; }
+.hud-target-marker i { position: absolute; inset: 0; border: 1px solid #7fe2e6; border-radius: 50%; box-shadow: 0 0 14px #62d3de66; }
+.hud-target-marker i:nth-child(2) { inset: 7px; border-style: dashed; border-color: #f0b463; }
+.hud-target-marker i:nth-child(3) { left: 50%; top: -9px; width: 1px; height: 52px; background: #7fe2e688; }
+.hud-target-marker i:nth-child(4) { left: -9px; top: 50%; width: 52px; height: 1px; background: #7fe2e688; }
+@keyframes hud-pulse { 50% { box-shadow: 0 0 22px #62d3de99; transform: translate(-50%, -50%) scale(1.08); } }
+.hud-target-line { position: absolute; left: 62%; top: 38%; width: 16%; height: 1px; background: linear-gradient(90deg, #7fe2e6, #7fe2e622); transform: translateY(-14px); }
+.hud-target-card { position: absolute; left: 78%; top: calc(38% - 42px); width: 178px; padding: 7px 8px; border: 1px solid #4d8a8e; border-left: 2px solid var(--cyan); background: #0e1a1ce8; box-shadow: 0 8px 22px #0008; }
+.hud-target-card > span { color: #e0b26d; font-size: 6px; letter-spacing: .3px; }
+.hud-target-card strong { display: block; margin-top: 3px; color: #ecf6f4; font: 600 20px/1 'Barlow Condensed', sans-serif; }
+.hud-target-card p { margin: 3px 0 5px; color: #a9bcba; font-size: 7px; line-height: 1.35; }
+.hud-target-card > div { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; padding-top: 5px; border-top: 1px solid #315154; }
+.hud-target-card b { color: #8ce0e2; font-size: 7px; font-weight: 400; }
+.hud-target-card small { color: #6c8b8d; font-size: 6px; white-space: nowrap; }
+@media (max-width: 1120px) { .hud-target-card { left: auto; right: 8px; top: calc(38% - 42px); width: 160px; }.hud-target-line { display: none; } }
+@media (max-width: 1380px) {
+  .hud-target-card { width: 150px; left: auto; right: 8px; }
+  .hud-target-line { display: none; }
+  .hud-readout--top small { display: none; }
+}
+@media (max-width: 820px) {
+  .hud-radar,.hud-crosshair,.hud-readout,.hud-target-line { display: none; }
+  .hud-target-marker { left: 50%; top: 44%; }
+  .hud-target-card { width: 136px; right: 6px; bottom: 24px; top: auto; }
+}
+@media (max-width: 620px) { .hud-radar { width: 150px; height: 150px; }.hud-target-card { width: 142px; top: auto; bottom: 24px; }.hud-target-marker { left: 48%; top: 46%; }.hud-readout--bottom span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hud-radar b,.hud-target-marker { animation: none; } }

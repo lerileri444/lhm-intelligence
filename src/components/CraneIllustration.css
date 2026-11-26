@@ -1,0 +1,11 @@
+.crane-drawing { position: absolute; inset: 3% 12% 2%; display: grid; place-items: center; }
+.crane-drawing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: drop-shadow(0 10px 24px #0008); transform-origin: 50% 56%; animation: crane-slow-zoom 8s ease-in-out infinite alternate; }
+.crane-image-label { position: absolute; right: 7px; bottom: 4px; padding: 4px 6px; border: 1px solid #536365; background: #11191bd9; color: #a7b8b6; font: 7px 'DM Mono', monospace; letter-spacing: .3px; }
+@keyframes crane-slow-zoom { 0% { transform: translate3d(-1.8%, 1.2%, 0) scale(1.01) rotate(-.35deg); } 100% { transform: translate3d(1.8%, -1.2%, 0) scale(1.12) rotate(.35deg); } }
+@media (prefers-reduced-motion: reduce) { .crane-drawing img { animation: crane-slow-zoom 8s ease-in-out infinite alternate !important; } }
+.crane-visual-pending { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; padding: 24px; color: #9eacad; text-align: center; background: radial-gradient(ellipse at center, #25343788, transparent 70%); }
+.crane-visual-pending::before { content: ''; width: 76px; height: 76px; margin-bottom: 5px; border: 1px dashed #567174; border-radius: 50%; box-shadow: inset 0 0 0 12px #31505316, 0 0 0 12px #31505310; }
+.crane-visual-pending > span { color: #d7a761; font: 8px 'DM Mono', monospace; letter-spacing: .7px; }
+.crane-visual-pending > strong { color: #e8f0ee; font: 600 21px 'Barlow Condensed', sans-serif; }
+.crane-visual-pending > p { max-width: 250px; margin: 0; color: #879797; font-size: 9px; line-height: 1.5; }
+@media (max-width: 760px) { .crane-drawing { inset: 2% 5% 3%; }.crane-image-label { right: 2px; bottom: 1px; font-size: 6px; } }
